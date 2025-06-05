@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candidate Information</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 text-gray-800">
+    <!-- Navbar -->
+    <nav class="bg-white shadow p-4 flex items-center justify-between">
+      <div class="text-2xl font-bold text-gray-800">Voter Portal</div>
+      <div class="flex items-center space-x-6 text-gray-700 font-medium">
+        <a href="{{ url_for('main') }}" class="hover:text-blue-600">Home</a>
+        <a href="{{ url_for('vote_page') }}" class="hover:text-blue-600"
+          >Vote</a
+        >
+        <a href="{{ url_for('logout') }}" class="hover:text-red-600">Logout</a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="text-center py-10">
+      <h1 class="text-4xl font-bold">Meet the Candidates</h1>
+      <p class="text-gray-600 mt-2">
+        Learn about the people standing for election
+      </p>
+    </header>
+
+    <!-- Candidate Cards -->
+    <div
+      class="max-w-6xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pb-20"
+    >
+      {% for candidate in candidates %}
+      <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <img
+          src="{{ url_for('static', filename='photos/' + candidate.photo_filename) }}"
+          alt="{{ candidate.full_name }}"
+          class="w-full h-60 object-cover"
+        />
+        <div class="p-6 text-center">
+          <h2 class="text-xl font-bold mb-2">{{ candidate.full_name }}</h2>
+          <p class="text-gray-600 mb-2">Party: {{ candidate.party_name }}</p>
+          <img
+            src="{{ url_for('static', filename='logos/' + candidate.party_symbol) }}"
+            alt="{{ candidate.party_name }} logo"
+            class="h-12 mx-auto mb-2"
+          />
+          {% if candidate.constituency %}
+          <p class="text-sm text-gray-500">
+            Constituency: {{ candidate.constituency }}
+          </p>
+          {% endif %} {% if candidate.description %}
+          <p class="text-sm text-gray-500 mt-2">{{ candidate.description }}</p>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </body>
+</html>

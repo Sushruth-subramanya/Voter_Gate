@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vote Now</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        padding: 40px;
+        text-align: center;
+      }
+      table {
+        margin: auto;
+        border-collapse: collapse;
+        width: 80%;
+        background-color: white;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 20px;
+        vertical-align: middle;
+      }
+      img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 10px;
+      }
+      .vote-btn {
+        padding: 10px 20px;
+        border: 2px solid green;
+        border-radius: 25px;
+        background-color: white;
+        color: green;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s ease;
+      }
+      .vote-btn:hover {
+        background-color: green;
+        color: white;
+      }
+      .vote-btn:disabled {
+        background-color: gray;
+        color: white;
+        border-color: gray;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Vote for Your Preferred Candidate</h2>
+    <p>Note: You can only vote once.</p>
+
+    <table>
+      <tr>
+        <th>Candidate</th>
+        <th>Party</th>
+        <th>Action</th>
+      </tr>
+
+      <tbody>
+        {% for c in candidates %}
+        <tr>
+          <td>
+            <img
+              src="{{ url_for('static', filename='photos/' ~ c.photo) }}"
+              alt="{{ c.full_name }}"
+            /><br />
+            <strong>{{ c.full_name }}</strong>
+          </td>
+          <td>
+            <img
+              src="{{ url_for('static', filename='logos/' ~ c.party_symbol) }}"
+              alt="{{ c.party_name }}"
+            /><br />
+            <em>{{ c.party_name }}</em>
+          </td>
+          <td>
+            {% if has_voted %}
+            <button class="vote-btn" disabled>Voted</button>
+            {% else %}
+            <form method="POST" action="{{ url_for('cast_vote') }}">
+              <input
+                type="hidden"
+                name="candidate_id"
+                value="{{ c.candidate_id }}"
+              />
+              <button type="submit" class="vote-btn">Vote</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>
