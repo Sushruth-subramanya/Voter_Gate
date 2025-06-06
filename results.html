@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Voting Results</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body class="bg-light">
+    <div class="container my-5">
+      <h1 class="text-center mb-4">Voting Results</h1>
+
+      <!-- Votes per Candidate -->
+      <h2>Votes Per Candidate</h2>
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>Candidate</th>
+            <th>Party</th>
+            <th>Votes</th>
+          </tr>
+        </thead>
+        <tbody id="candidate-results"></tbody>
+      </table>
+
+      <!-- Votes per Party -->
+      <h2 class="mt-5">Votes Per Party</h2>
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>Party</th>
+            <th>Total Votes</th>
+          </tr>
+        </thead>
+        <tbody id="party-results"></tbody>
+      </table>
+
+      <!-- Pie Chart -->
+      <h2 class="mt-5">Vote Share by Party</h2>
+      <div style="max-width: 300px; height: 300px; margin: auto">
+        <canvas id="partyChart" style="width: 100%; height: 100%"></canvas>
+      </div>
+    </div>
+
+    <script>
+      async function loadResults() {
+        const response = await fetch("/api/results");
+        const data = await response.json();
+
+        // Fill Candidate Table
+        const candidateTable = document.getElementById("candidate-results");
+        data.candidates.forEach((c) => {
+          const row = `<tr>
+              <td>${c.name}</td>
+              <td>${c.party}</td>
+              <td>${c.votes}</td>
+            </tr>`;
+          candidateTable.innerHTML += row;
+        });
+
+        // Fill Party Table & Prepare Chart Data
+        const partyTable = document.getElementById("party-results");
+        const partyLabels = [];
+        const partyVotes = [];
+        const partyColors = [];
+
+        const predefinedColors = [
+          "#FF6384",
+          "#36A2EB",
+          "#FFCE56",
+          "#4BC0C0",
+          "#9966FF",
+          "#FF9F40",
+          "#009688",
+          "#8BC34A",
+        ];
+
+        data.parties.forEach((p, index) => {
+          const row = `<tr>
+              <td>${p.party}</td>
+              <td>${p.total_votes}</td>
+            </tr>`;
+          partyTable.innerHTML += row;
+
+          partyLabels.push(p.party);
+          partyVotes.push(p.total_votes);
+          partyColors.push(predefinedColors[index % predefinedColors.length]);
+        });
+
+        // Draw Pie Chart
+        const ctx = document.getElementById("partyChart").getContext("2d");
+        new Chart(ctx, {
+          type: "pie",
+          data: {
+            labels: partyLabels,
+            datasets: [
+              {
+                label: "Vote Share by Party",
+                data: partyVotes,
+                backgroundColor: partyColors,
+                borderWidth: 1,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "bottom" },
+              tooltip: {
+                callbacks: {
+                  label: function (context) {
+                    const total = context.dataset.data.reduce(
+                      (a, b) => a + b,
+                      0
+                    );
+                    const percentage = ((context.parsed / total) * 100).toFixed(
+                      2
+                    );
+                    return `${context.label}: ${context.parsed} votes (${percentage}%)`;
+                  },
+                },
+              },
+            },
+          },
+        });
+      }
+
+      window.onload = loadResults;
+    </script>
+  </body>
+</html>
