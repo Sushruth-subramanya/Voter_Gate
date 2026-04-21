@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "name": "Rajesh Kumar Sharma",
+    "age": 54,
+    "gender": "Male",
+    "party": "Bharatiya Janata Party",
+    "partyShort": "BJP",
+    "partyColor": "#FF6B35",
+    "constituency": "Bengaluru North",
+    "state": "Karnataka",
+    "education": "M.A. Political Science, Delhi University",
+    "symbol": "Lotus",
+    "previousExperience": [
+      "Member of Parliament – Bengaluru North (2019–2024)",
+      "MLA – Hebbal Constituency (2013–2018)",
+      "District President, BJP Karnataka (2010–2013)"
+    ],
+    "bio": "A seasoned politician with over two decades of public service, focused on urban infrastructure and youth employment.",
+    "photo": null
+  },
+  {
+    "id": 2,
+    "name": "Priya Venkataraman",
+    "age": 42,
+    "gender": "Female",
+    "party": "Indian National Congress",
+    "partyShort": "INC",
+    "partyColor": "#138808",
+    "constituency": "Chennai Central",
+    "state": "Tamil Nadu",
+    "education": "LLB, Madras University; MBA, IIM Ahmedabad",
+    "symbol": "Hand",
+    "previousExperience": [
+      "MLA – Chennai Central (2016–2021)",
+      "Chairperson, Greater Chennai Corporation Standing Committee (2018–2020)",
+      "Youth INC State Secretary (2010–2016)"
+    ],
+    "bio": "Legal professional turned politician, championing women's rights, education reform and coastal community welfare.",
+    "photo": null
+  },
+  {
+    "id": 3,
+    "name": "Arvind Singh Rawat",
+    "age": 48,
+    "gender": "Male",
+    "party": "Aam Aadmi Party",
+    "partyShort": "AAP",
+    "partyColor": "#0082CB",
+    "constituency": "Delhi East",
+    "state": "Delhi",
+    "education": "B.Tech, IIT Delhi; M.Tech, IIT Bombay",
+    "symbol": "Broom",
+    "previousExperience": [
+      "MLA – Patparganj (2015–2020, 2020–2025)",
+      "Minister of Education, Delhi Government (2020–2023)",
+      "RTI Activist and Social Worker (2008–2014)"
+    ],
+    "bio": "Engineer-turned-activist who spearheaded the Delhi school transformation project, reducing dropout rates by 40%.",
+    "photo": null
+  },
+  {
+    "id": 4,
+    "name": "Mamata Bose Chatterjee",
+    "age": 61,
+    "gender": "Female",
+    "party": "All India Trinamool Congress",
+    "partyShort": "AITC",
+    "partyColor": "#00843D",
+    "constituency": "Kolkata South",
+    "state": "West Bengal",
+    "education": "M.Sc Economics, Presidency University Kolkata",
+    "symbol": "Flower",
+    "previousExperience": [
+      "Member of Parliament – Kolkata South (2014–2024)",
+      "Minister of State, Finance, West Bengal (2011–2014)",
+      "District Councillor (2006–2011)"
+    ],
+    "bio": "Economist and grassroots leader committed to industrial revival in Bengal and social welfare programs for minorities.",
+    "photo": null
+  },
+  {
+    "id": 5,
+    "name": "Suresh Babu Reddy",
+    "age": 57,
+    "gender": "Male",
+    "party": "Telugu Desam Party",
+    "partyShort": "TDP",
+    "partyColor": "#FFDD00",
+    "constituency": "Vijayawada West",
+    "state": "Andhra Pradesh",
+    "education": "B.Com, Andhra University; PGDM, XLRI Jamshedpur",
+    "symbol": "Bicycle",
+    "previousExperience": [
+      "MLA – Vijayawada West (2009–2014, 2019–2024)",
+      "State Finance Minister, Andhra Pradesh (2020–2022)",
+      "Chamber of Commerce President, Vijayawada (2005–2009)"
+    ],
+    "bio": "Business leader with extensive government experience, focused on port development and coastal Andhra's economic growth.",
+    "photo": null
+  },
+  {
+    "id": 6,
+    "name": "Fatima Noor Khan",
+    "age": 39,
+    "gender": "Female",
+    "party": "Indian National Congress",
+    "partyShort": "INC",
+    "partyColor": "#138808",
+    "constituency": "Hyderabad",
+    "state": "Telangana",
+    "education": "MA Sociology, Osmania University; PhD, TISS Mumbai",
+    "symbol": "Hand",
+    "previousExperience": [
+      "MLA – Hyderabad Central (2018–2023)",
+      "Social Activist, Minorities Welfare Board (2012–2018)",
+      "Founder, Noor Foundation NGO (2009–present)"
+    ],
+    "bio": "Academic and social worker dedicated to minority welfare, urban poverty alleviation and girl-child education.",
+    "photo": null
+  },
+  {
+    "id": 7,
+    "name": "Harpreet Singh Sandhu",
+    "age": 46,
+    "gender": "Male",
+    "party": "Shiromani Akali Dal",
+    "partyShort": "SAD",
+    "partyColor": "#003366",
+    "constituency": "Amritsar East",
+    "state": "Punjab",
+    "education": "B.A. (Hons.) History, Panjab University",
+    "symbol": "Scale",
+    "previousExperience": [
+      "MLA – Amritsar East (2012–2022)",
+      "Minister of Agriculture, Punjab (2015–2017)",
+      "Panchayat Head – Amritsar Rural (2007–2012)"
+    ],
+    "bio": "Champion of Punjabi farmers and rural communities, known for implementing direct-benefit subsidy schemes for agriculture.",
+    "photo": null
+  },
+  {
+    "id": 8,
+    "name": "Ananya Iyer",
+    "age": 35,
+    "gender": "Female",
+    "party": "Bharatiya Janata Party",
+    "partyShort": "BJP",
+    "partyColor": "#FF6B35",
+    "constituency": "Pune Cantonment",
+    "state": "Maharashtra",
+    "education": "B.E. Computer Science, COEP Pune; MBA, Symbiosis",
+    "symbol": "Lotus",
+    "previousExperience": [
+      "Councillor – Pune Municipal Corporation (2017–2022)",
+      "IT Industry Liaison Officer, BJP Maharashtra (2014–2017)",
+      "Youth BJP State Treasurer (2011–2014)"
+    ],
+    "bio": "Tech entrepreneur and youngest candidate in the race, pushing for digital governance, startup policies and smart city initiatives.",
+    "photo": null
+  },
+  {
+    "id": 9,
+    "name": "Mohan Lal Verma",
+    "age": 67,
+    "gender": "Male",
+    "party": "Samajwadi Party",
+    "partyShort": "SP",
+    "partyColor": "#FF0000",
+    "constituency": "Lucknow West",
+    "state": "Uttar Pradesh",
+    "education": "M.A. History, Lucknow University",
+    "symbol": "Bicycle",
+    "previousExperience": [
+      "MLA – Lucknow West (2002–2022) – 5 Terms",
+      "Cabinet Minister, Public Works Dept, UP (2012–2017)",
+      "Senior leader, Samajwadi Party since founding (1992)"
+    ],
+    "bio": "Veteran politician with 30+ years of legislative experience, credited with the construction of Lucknow's ring road network.",
+    "photo": null
+  },
+  {
+    "id": 10,
+    "name": "Kavitha Nair",
+    "age": 44,
+    "gender": "Female",
+    "party": "Communist Party of India (Marxist)",
+    "partyShort": "CPI(M)",
+    "partyColor": "#CC0000",
+    "constituency": "Thiruvananthapuram North",
+    "state": "Kerala",
+    "education": "M.A. Political Science, Kerala University; LLB, Government Law College",
+    "symbol": "Hammer & Sickle",
+    "previousExperience": [
+      "MLA – Thiruvananthapuram North (2016–2021, 2021–2026)",
+      "Kerala State Women's Commission Member (2018–2021)",
+      "Trade Union Leader, CITU Kerala (2008–2016)"
+    ],
+    "bio": "Labour rights advocate and two-term MLA, known for implementing the Kudumbashree micro-finance expansion across the district.",
+    "photo": null
+  }
+]
